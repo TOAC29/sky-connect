@@ -1,0 +1,353 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SKY Connect • Flight trivia</title>
+<style>
+@font-face{font-family:Space;src:url(data:font/ttf;base64,@BODY@)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#080e2d,#172259 58%,#654a9e 100%);color:white;font:500 17px Space,sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+header,main{width:min(92%,1220px);display:flex;align-items:center;justify-content:space-between}
+header{height:104px;border-bottom:2px solid #aebeff27;gap:24px}
+.logo,b,.pixel,button,strong{font-family:Pixel,monospace;font-weight:400}
+.logo{font-size:clamp(20px,2.2vw,32px);text-shadow:0 4px #4955a8,0 7px #030921;display:flex;align-items:center}
+.logo svg{width:1.55em;margin-right:12px}em{font-style:normal;color:#ffda50}
+nav,.row,.tool,.timer,.stats{display:flex;align-items:center;gap:12px}
+.stats{gap:36px;margin-left:auto;margin-right:26px;font-size:13px}
+small,.label{color:#acbde8;font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase}
+.stats small{display:block;margin-bottom:8px}
+#progress{display:flex;gap:4px}#progress i{width:17px;height:12px;background:#334273;border-bottom:3px solid #27325d}
+button{color:white;background:#243568;border:2px solid #596da6;box-shadow:0 4px #080f2b;cursor:pointer;font-size:13px;border-radius:6px;min-height:42px}
+button:hover{filter:brightness(1.17)}button:active{transform:translateY(3px);box-shadow:none}button:focus-visible,input:focus{outline:3px solid #64eafd}
+.tool{justify-content:center;width:44px;font-size:17px}.tool svg{width:22px}
+main{flex:1;justify-content:space-evenly;gap:3%;padding:38px 0 64px}
+figure{margin:0;position:relative;width:min(53%,74vh);aspect-ratio:1}
+#earth{width:100%;height:100%;display:block;cursor:grab;touch-action:none;filter:drop-shadow(0 0 28px #307eff47)}
+#earth:active{cursor:grabbing}
+figcaption{position:absolute;top:100%;width:100%;text-align:center;color:#cbd7ff;font-size:14px;letter-spacing:.4px;text-shadow:0 2px #17204b}
+#panel,dialog{background:#101b42;border:3px solid #758ad0;box-shadow:inset 0 0 0 4px #1f3060,0 0 0 4px #08112d,0 10px 0 4px #080f30;border-radius:14px;padding:30px;width:min(44%,472px);color:white}
+.row{justify-content:space-between}.timer{font:14px Pixel;color:#77f2e3;gap:8px}
+.timer svg{width:20px}#bar{height:6px;background:#2c3968;margin:16px 0 26px}#fill{height:100%;background:#65ebd5}
+.route{display:grid;grid-template-columns:1fr 22% 1fr;text-align:center;align-items:start;margin:28px -8px 24px}
+.route strong{font-size:clamp(24px,2.6vw,36px);text-shadow:0 4px #435599;display:block;margin:10px 0 12px}
+.city{font-size:19px;font-weight:700;line-height:1.12}.country{font-size:14px;color:#b1c2ed;margin-top:4px}
+.bridge{margin-top:24px;height:2px;border-top:2px dashed #7e94cc;display:grid;place-items:center}
+.bridge svg{width:38px;background:#101b42;transform:translateY(-53%);padding:3px}
+section{border-top:2px dashed #3d5081;padding-top:21px}
+h2{font-size:23px;margin:0 0 9px;line-height:1.2}p{line-height:1.48;color:#c1ceee;margin:7px 0 20px}
+.action{display:flex;align-items:center;justify-content:center;width:100%;height:59px;font-size:16px;gap:15px;background:#ffdb55;color:#201b38;border:2px solid #ffeb87;box-shadow:inset 0 -5px #f39835,0 5px #050d25;margin-top:20px}
+.action svg{width:22px}#foot{margin-bottom:20px;font-size:13px;color:#d4dcff;text-shadow:0 2px #121e4e}
+.step{display:flex;align-items:center;gap:16px}.step button{width:40px;min-height:36px}
+input{width:100%;background:#08122f;color:white;font:16px Space;border:2px solid #495d93;border-radius:5px;padding:12px;margin-top:8px}
+input::placeholder{color:#96a9d8}.search{position:relative}#list{position:absolute;bottom:100%;width:100%;z-index:4;background:#091333;max-height:210px;overflow:auto}
+#list button,.chip{font:15px Space;text-align:left;width:100%;padding:7px;box-shadow:none;border:1px solid #364b83}
+#list button.on{background:#4061a1}.chip{width:auto;margin:6px 6px 0 0;color:#7affee}
+#msg{color:#ffb5a2;font-size:14px}dialog{width:min(90%,460px)}dialog::backdrop{background:#030825bb}
+a{color:#86eaff}.fine{font-size:14px}.path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;margin:7px 0 15px;color:#81f1df}
+.path span{background:#253966;padding:4px 7px;border-radius:4px}
+@media(max-width:800px){
+header{height:76px;gap:8px}.stats{gap:12px;margin-right:5px}.stats small{font-size:10px}.stats b{font-size:11px}#progress{display:none}.tool{width:36px;min-height:36px}nav{gap:6px}
+main{flex-direction:column;padding:4px 0 26px;gap:10px;justify-content:center}figure{width:min(96%,40svh,410px)}#panel{width:min(100%,460px);padding:20px}figcaption{display:none}
+.route{margin:14px -6px}.route strong{font-size:25px;margin-bottom:8px}.city{font-size:16px}#bar{margin:10px 0 14px}section{padding-top:14px}p{font-size:15px;margin-bottom:12px}h2{font-size:19px}.action{height:50px;margin-top:13px;font-size:14px}.pixel,.timer{font-size:12px}.logo{font-size:17px}.logo svg{margin-right:6px}#foot{font-size:11px}
+}
+body{background:linear-gradient(165deg,#172760 2%,#4540a7 43%,#aa62d1 72%,#ff999f 94%);font-weight:550}
+#sky{image-rendering:auto}
+.logo,b,.pixel,button,strong{font-family:Space,sans-serif;font-weight:700}
+.logo{font-size:clamp(25px,3vw,40px);font-style:italic;letter-spacing:-1.6px;text-shadow:none}
+.logo em{margin-left:7px;color:#75ffe1;font-style:italic}
+.logo #icon em{margin:0}.logo svg{transform:rotate(-25deg);width:1.2em;vertical-align:middle;color:#ffdf57}
+header{height:88px}.stats b{font-size:23px}.stats small{color:white;margin-bottom:0;font-size:10px}
+.tool{background:#ffffff17;border:1px solid #ffffff54;border-radius:50%;box-shadow:none;font-size:22px}
+#progress i{height:9px;border:none;border-radius:9px;background:#ffffff35}
+main{padding:18px 0 42px}figure{width:min(52%,69vh)}
+figcaption{color:white;font-weight:700}#foot{font-weight:700;color:white}
+#panel{position:relative;background:#fffcf3;color:#20224d;border:none;border-radius:22px;box-shadow:0 20px 50px #110c584f; padding:0 0 22px;width:min(45%,465px)}
+.pass{background:linear-gradient(115deg,#fc526e,#ff805d);border-radius:21px 21px 0 0;color:white;display:flex;align-items:center;padding:15px 25px;gap:12px;font-weight:700;letter-spacing:2px;font-size:14px}
+.pass svg{width:26px}.pass span{margin-left:auto;font-size:13px;letter-spacing:1px}
+.meta{margin:17px 26px 0;font-size:15px;font-weight:700;color:#5843c7;letter-spacing:1px}
+.timer{font:700 19px Space;color:#212650;letter-spacing:0}
+#bar{margin:8px 26px 18px;height:5px;border-radius:9px;overflow:hidden;background:#e2dee9}#fill{background:#19c4ae}
+.route{margin:10px 12px 16px;grid-template-columns:1fr 21% 1fr}
+.route strong{font:700 clamp(38px,4vw,54px)/1 Space;letter-spacing:-2px;text-shadow:none;margin:0 0 6px}
+.city{font-size:18px}.country{color:#62647c;margin-top:3px}
+.bridge{margin-top:24px;border-color:#aaa4ce}.bridge svg{background:#fffcf3;color:#6446dc;width:37px}
+.clue{width:max-content;margin:0 auto 20px;background:#e2f8f1;color:#006653;border-radius:20px;padding:7px 17px;font-size:15px;font-weight:700}
+section{padding:19px 26px 0;border-top:2px dashed #c9c6d8;position:relative}
+#panel:has(section){mask:radial-gradient(circle 13px at left var(--cut),transparent 98%,black) intersect,radial-gradient(circle 13px at right var(--cut),transparent 98%,black)}
+section p{color:#505579;margin-bottom:10px;font-size:16px}
+.action{background:#6345e5;color:white;font-size:19px;border:none;border-radius:14px;box-shadow:0 4px #4125ab;min-height:48px;height:52px;margin-top:15px}
+.barcode{height:26px;margin:21px 26px 0;background:repeating-linear-gradient(90deg,#272645 0 2px,transparent 2px 4px,#272645 4px 5px,transparent 5px 8px,#272645 8px 13px,transparent 13px 15px,#272645 15px 16px,transparent 16px 18px,#272645 18px 21px,transparent 21px 26px,#272645 26px 27px,transparent 27px 29px);opacity:.85}
+input{background:white;color:#212650;border:2px solid #ccc9e2;border-radius:10px}input::placeholder{color:#686a86}
+#list{border-radius:12px;box-shadow:0 6px 24px #25175830}#list button{background:white;color:#20224d;font-weight:600;border-color:#dad5ea}#list button.on,#list button:hover{background:#e8e4ff;filter:none}
+#list em,section em,section small,center em{color:#6446dc}
+#chips{display:flex;gap:6px}.chip,.slot{flex:1;margin:0;text-align:center;padding:8px 2px;border-radius:10px;font-weight:700;color:#5336ce;background:#ebe6ff;border:1px solid #d5cafc}
+.slot{border:2px dashed #cac4e0;background:#f6f3ff;color:#68618b;font-size:15px}
+#msg{color:#b73550}.path{color:#5336ce}.path span{background:#e9e5ff}
+center{padding:26px}center p{color:#454770}
+@media(max-width:800px){
+header{height:65px}.stats b{font-size:18px}.logo{font-size:22px}.logo em{margin-left:4px}main{padding:0 0 16px}figure{width:min(90%,36svh)}#panel{width:min(98%,450px);padding-bottom:14px}
+.pass{padding:10px 18px;font-size:12px}.pass span{font-size:11px}.meta{margin:9px 20px 0;font-size:13px}#bar{margin:6px 20px 11px}.route{margin:7px 8px 10px}.route strong{font-size:34px}.city{font-size:16px}.country{font-size:13px}.clue{margin-bottom:13px;padding:4px 12px;font-size:14px}section{padding:12px 18px 0}.barcode{height:18px;margin:16px 18px 0}.action{height:46px;font-size:17px;margin-top:10px}section p{font-size:15px}.timer{font-size:16px}.bridge{margin-top:17px}
+}
+#panel:has(.verdict) .barcode{display:none}
+.verdict{display:flex;align-items:center;justify-content:space-between;font-size:clamp(20px,2vw,26px);padding:11px 15px;border-radius:12px;margin-bottom:12px}
+.almost{background:#fff0bf;color:#804600}.almost + .feedback,.closeCall{color:#804600}.win{background:#c9f9e3;color:#036449}.miss{background:#ffe0e4;color:#a51940}.feedback{font-size:14px;color:#a51940;margin:-5px 0 10px}
+.path{gap:4px;margin-bottom:6px}.ledger{padding:18px 22px 0}.ledger h2{font-size:clamp(16px,1.6vw,22px)}
+table{font-size:14px;width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:6px 0;border-bottom:1px solid #dedde8;text-align:right}td:first-child,th:first-child{text-align:left;font-weight:bold}.good{color:#00634a}.bad{color:#af2042}
+@media(max-width:980px){table{font-size:12px}.ledger{padding:15px 12px 0}.verdict{font-size:19px}.path{font-size:14px}.path span{padding:3px}}
+#toast:not(:empty){position:fixed;z-index:10;bottom:24px;padding:12px 24px;border-radius:22px;background:#102346;color:white;box-shadow:0 6px 26px #20104a66}.shareScore{background:#dcd8ff;color:#4023a8;border:0;box-shadow:none;width:100%;font-size:17px;margin-top:3px}@media(max-width:425px){.logo{font-size:19px}.tool{width:31px;min-height:31px;padding:4px}header{gap:4px}.stats{margin-right:1px}.stats b{font-size:16px}nav{gap:4px}}@media(max-width:350px){.logo #icon{display:none}}</style>
+<canvas id="sky"></canvas>
+<header><div class="logo"><span id="icon"></span>SKY<em>Connect</em></div><div class="stats"><div id="progress"></div><div><small>Score</small><b><em id="score">0000</em></b></div></div><nav><button class="tool" aria-label="Share game" title="Share game" onclick="shareGame()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="tool" id="sound" aria-label="Toggle sound"></button><button class="tool" id="help" aria-label="How to play">?</button></nav></header>
+<main><figure><canvas id="earth" aria-label="Interactive world globe, drag to rotate"></canvas><figcaption>↔ &nbsp; Drag to spin</figcaption></figure><div id="panel"></div></main>
+<div id="foot">10 rounds &nbsp; ✦ &nbsp; 20–40 seconds &nbsp; ✦ &nbsp; 1,000 points</div>
+<div role="status" id="toast"></div><dialog id="copyBox"><h2>Copy to share</h2><textarea readonly id="copyText" rows="6" style="width:100%;font-size:16px" onclick="this.select()"></textarea><button class="action" onclick="$('copyBox').close()">Done</button></dialog><dialog id="rules"><h2>How to play</h2><p>Aim for the shortest total distance using the number of connections on your boarding pass. Enter the airports where you change planes in travel order. Each slot is one connection.</p><p>Search by city, airport name or IATA code. Choose a match or press Enter. Tap an airport to replace it.</p><p>You have 20 seconds for one stop, 30 for two, and 40 for three or four. The shortest route with the required stops earns 100 points. Longer valid routes earn the shortest distance divided by your distance, multiplied by 100 and rounded, up to 99. If a flight is missing, you earn the percentage of flights you got right. Timeouts earn zero. No repeated airports. The flight log sums the shortest routes in kilometres, including missed rounds.</p><div class="fine">Only nonstop links in both lists count. We exclude seasonal routes from answers and check both lists for shortcuts. Distances use airport coordinates, not actual flight tracks. No live timetable or transfer checks.<br><br>Adapted from <a target="_blank" href="https://github.com/tjaffee99/flights">Flight Atlas</a> (7 Dec 2026, Wikipedia contributors, OurAirports and Wikidata), cross-checked with <a target="_blank" href="https://github.com/Jonty/airline-route-data">Jonty Wareing’s route data</a> (25 Sep 2026). Adapted routes under <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Geography by Natural Earth.</div><button class="action" onclick="rules.close()">Got it</button></dialog>
+<script>@LIB@
+</script><script>
+const db=@DATA@, $=id=>document.getElementById(id)
+const planeShape="M 23 0 Q23 -3 16 -3 L6 -3 L-6 -19 Q-7 -20 -10 -19 L-5 -3 L-16 -2 L-20 -8 L-23 -8 L-21 0 L-23 8 L-20 8 L-16 2 L-5 3 L-10 19 Q-7 20 -6 19 L6 3 L16 3 Q23 3 23 0Z"
+const plane='<svg viewBox="-24 -21 48 42" fill="currentColor"><path d="'+planeShape+'"/></svg>'
+$('icon').innerHTML='<em>'+plane+'</em>'
+let muted=false,ac
+function tone(f,d=.12){if(muted||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.035;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function audioIcon(){$('sound').innerHTML='<svg viewBox="0 0 20 20" fill="white"><path d="M1 7h4l5-5v16l-5-5H1Z"/><path stroke="white" fill="none" stroke-width="2" d="'+(muted?'M13 7l6 6m0-6-6 6':'M13 6q4 4 0 8m3-11q6 7 0 14')+'"/></svg>'}
+audioIcon();$('sound').onclick=()=>{muted=!muted;audioIcon();tone(500)};$('help').onclick=()=>$('rules').showModal()
+function sky(){
+let c=$('sky'),w=c.width=Math.ceil(innerWidth/3),h=c.height=Math.ceil(innerHeight/3),g=c.getContext('2d'),seed=81,r=()=>((seed=seed*16807%2147483647)/2147483647)
+c.width=w*3;c.height=h*3;g.scale(3,3);for(let i=0;i<w*h/420;i++){let x=r()*w,y=r()*h;g.fillStyle=['#ffffff88','#899efe','#ffffff','#ffdf8d'][i%4];g.beginPath();g.arc(x,y,r()*.58+.16,0,7);g.fill();if(i%13===0){g.beginPath();g.moveTo(x,y-2.6);for(let n=0;n<4;n++){g.save();g.translate(x,y);g.rotate(n*Math.PI/2);g.quadraticCurveTo(0,0,2.6,0);g.restore()}g.fill()}}
+for(let [x,y] of [[.09,.29],[.57,.17],[.94,.72]]){let a=x*w,b=y*h,line=g.createLinearGradient(a,b,a+22,b-11);line.addColorStop(0,'white');line.addColorStop(1,'#ffffff00');g.strokeStyle=line;g.lineWidth=.85;g.beginPath();g.moveTo(a,b);g.lineTo(a+22,b-11);g.stroke()}
+for(let [i,p] of ['#ffb8b2','#ff93ac','#c37bdd','#8058cd'].entries()){
+g.fillStyle=p
+for(let x=-15;x<w+25;x+=13+r()*18){let y=h+5+i*10-42*Math.pow(Math.abs(x/w-.5)*2,3),radius=17+r()*20;g.beginPath();g.arc(x,y,radius,0,7);g.fill();g.fillRect(x-radius,y,2*radius,80)}
+}}
+sky();addEventListener('resize',sky)
+const globe=$('earth'),ctx=globe.getContext('2d'),R=Math.PI/180
+globe.width=globe.height=1440;ctx.scale(2,2)
+let lon=-37,lat=32,drag,dirty=true,mode='intro',spin=0,flightStart,route=[],stops=[],answer=[],start,end,round=0,total=0,needed=0,deadline,played=0
+const worlds=[@LOW@,@HIGH@].map(m=>({
+ land:topojson.feature(m,m.objects.land),
+ borders:topojson.mesh(m,m.objects.countries,(a,b)=>a!==b),
+ coast:topojson.mesh(m,m.objects.land)
+}))
+const buf=document.createElement('canvas'),bc=buf.getContext('2d')
+buf.width=buf.height=1440;bc.scale(2,2)
+const projection=d3.geoOrthographic().translate([360,360]).scale(333).precision(.3)
+const path=d3.geoPath(projection,bc),grid=d3.geoGraticule().step([15,15])()
+function gradient(...colors){
+ const g=bc.createRadialGradient(245,198,12,360,360,334)
+ colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g
+}
+function sphere(){
+ let {land,borders,coast}=worlds[drag||mode==='spin'?0:1]
+ projection.rotate([-lon,-lat])
+ bc.clearRect(0,0,720,720)
+ bc.save()
+ bc.beginPath();bc.arc(360,360,333,0,7)
+ bc.strokeStyle='#8feaff';bc.lineWidth=12;bc.shadowColor='#36cfff';bc.shadowBlur=42;bc.stroke()
+ bc.shadowBlur=0;bc.clip()
+ bc.fillStyle=gradient('#39d5ff','#13a9ff','#1074ed','#1443af');bc.fill()
+ function stroke(shape,color,width){bc.beginPath();path(shape);bc.strokeStyle=color;bc.lineWidth=width;bc.stroke()}
+ stroke(grid,'#eafaff47',.85)
+ bc.lineJoin='round'
+ stroke(coast,'#61edff66',5)
+ bc.beginPath();path(land);bc.fillStyle=gradient('#c1f88b','#64ebac','#29cfaa','#109f99');bc.fill()
+ stroke(coast,'#c7ffdb',1)
+ stroke(borders,'#096b8499',.85)
+ bc.fillStyle=gradient('#ffffff08','#ffffff00','#0a1a6400','#071a6355');bc.fillRect(0,0,720,720)
+ let rim=bc.createRadialGradient(360,360,300,360,360,334);rim.addColorStop(0,'#ffffff00');rim.addColorStop(1,'#adf5ff77');bc.fillStyle=rim;bc.fillRect(0,0,720,720)
+ bc.restore();dirty=false
+}
+function pos(k){let a=db[k][3]*R,b=(db[k][4]-lon)*R,h=lat*R,z=Math.cos(a)*Math.cos(b),y=Math.sin(a)
+return [360+333*Math.cos(a)*Math.sin(b),360-333*(y*Math.cos(h)-z*Math.sin(h)),y*Math.sin(h)+z*Math.cos(h)]}
+function center(keys){
+let x=0,y=0,z=0;for(let k of keys){let a=db[k][3]*R,b=db[k][4]*R;x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a)}
+lon=Math.atan2(y,x)/R;lat=Math.atan2(z,Math.hypot(x,y))/R-10;dirty=true}
+function jet(x,y,a,size=4){
+ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(size,size)
+ctx.scale(.53,.53);let shape=new Path2D(planeShape);ctx.lineJoin='round';ctx.strokeStyle='#112455';ctx.lineWidth=2;ctx.stroke(shape);ctx.fillStyle='white';ctx.fill(shape);ctx.fillStyle='#1751a0';ctx.beginPath();ctx.ellipse(17,0,1.1,2,0,0,7);ctx.fill();ctx.restore()}
+function frame(now){
+requestAnimationFrame(frame);
+let t=(now-flightStart)/1850
+if(mode==='spin'){lon=spin+360*Math.min(1,t);dirty=true}
+if(dirty)sphere()
+ctx.imageSmoothingEnabled=true;ctx.clearRect(0,0,720,720);ctx.drawImage(buf,0,0,720,720)
+if(mode==='spin'){let a=t*Math.PI*2-Math.PI/2;jet(360+310*Math.cos(a),360+240*Math.sin(a),a+Math.PI/2,5);if(t>=1)results();return}
+let pts=route.map(pos),labels=[]
+for(let i=1;i<pts.length;i++){
+let [x,y,z]=pts[i-1],[u,v,w]=pts[i];if(z<0||w<0)continue
+let h=Math.min(Math.hypot(u-x,v-y)*.48,155),mid=(x+u)/2,my=(y+v)/2-h
+ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(mid,my,u,v);ctx.setLineDash([14,10])
+for(let [width,col] of [[10,'#182659'],[6,'#ffde48']]){ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke()}
+ctx.setLineDash([]);if(i===pts.length-1)jet(mid,(my+(y+v)/2)/2+4*Math.sin(now/400),Math.atan2(v-y,u-x),3.7)
+}
+pts.forEach(([x,y,z],i)=>{
+if(z<0)return
+let col=i===0||i===pts.length-1?'#ffda45':'#ff967a'
+ctx.fillStyle='#0b1542';ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill()
+let l=Math.max(2,Math.min(618,x-50)),m=Math.min(670,y+22)
+for(let n=0;n<10&&labels.some(([a,b])=>Math.abs(a-l)<104&&Math.abs(b-m)<48);n++)m=m>610?y-68-n*46:m+48
+labels.push([l,m]);ctx.fillStyle='#0d1841';ctx.beginPath();ctx.roundRect(l,m,100,44,14);ctx.fill();ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 30px Space';ctx.fillText(route[i],l+50,m+32)
+})
+}
+requestAnimationFrame(frame)
+globe.onpointerdown=e=>{globe.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,lon,lat]}
+globe.onpointermove=e=>{if(!drag||mode==='spin')return;lon=drag[2]-(e.clientX-drag[0])*180/globe.clientWidth;lat=Math.max(-88,Math.min(88,drag[3]+(e.clientY-drag[1])*180/globe.clientHeight));dirty=true}
+globe.onlostpointercapture=()=>{drag=null;dirty=true}
+const levels=[1,1,1,2,2,2,3,3,4,4],historyKey='skyConnect.pairs.1'
+let seconds,logbook=[],seenPairs=new Set()
+try{seenPairs=new Set(JSON.parse(localStorage.getItem(historyKey)||'[]'))}catch{}
+const bank=@BANK@
+const cityKey=k=>db[k][0].toLowerCase()+'_'+db[k][1]
+const pairKey=(a,b)=>[cityKey(a),cityKey(b)].sort().join('|')
+function chooseGames(){
+ const used=new Set(),games=[]
+ for(let required of levels){
+  let pair
+  for(let n of required===4?[4,3]:[required]){
+   const deck=bank[n-1],offset=Math.floor(Math.random()*deck.length)
+   for(let i=0;i<deck.length;i++){
+    let candidate=deck[(offset+i)%deck.length], [a,b]=candidate.split('-')
+    if(!used.has(cityKey(a))&&!used.has(cityKey(b))&&!seenPairs.has(pairKey(a,b))){pair=candidate;break}
+   }
+   if(pair)break
+  }
+  if(!pair){seenPairs=new Set([...seenPairs].slice(-100));return chooseGames()}
+  games.push(pair);pair.split('-').forEach(k=>used.add(cityKey(k)))
+ }
+ return games
+}
+function rawKm(keys){
+ let km=0
+ for(let i=1;i<keys.length;i++){
+  const [, , ,a,b]=db[keys[i-1]], [, , ,c,d]=db[keys[i]]
+  let h=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2
+  km+=12742*Math.asin(Math.sqrt(Math.min(1,h)))
+ }
+ return km
+}
+const distance=keys=>Math.round(rawKm(keys))
+const kmText=n=>n.toLocaleString('en-US')+' km'
+let games=[]
+// Only finalize a layer after comparing all arrivals at the same flight count.
+const weighted=Object.fromEntries(Object.keys(db).map(k=>[k,db[k][5].map(v=>[v,rawKm([k,v])])]))
+function bestLayer(s,limit){
+ let layer=new Map([[s,{km:0,prev:null,key:s}]]),visited=new Set()
+ for(let i=0;i<limit;i++){
+  for(let k of layer.keys())visited.add(k)
+  const next=new Map()
+  for(let p of layer.values())for(let [k,d] of weighted[p.key]){
+   if(visited.has(k))continue
+   let km=p.km+d
+   if(!next.has(k)||km<next.get(k).km)next.set(k,{km,prev:p,key:k})
+  }
+  layer=next
+ }
+ return layer
+}
+function shortest(s,t){
+ let n=bank.findIndex(deck=>deck.includes(s+'-'+t))+2
+ let node=bestLayer(s,n).get(t),path=[]
+ if(!node)throw Error('Unverified route')
+ while(node){path.unshift(node.key);node=node.prev}
+ return path
+}
+function setup(){
+if(round===0){games=chooseGames();logbook=[]}
+;[start,end]=games[round].split('-');answer=shortest(start,end);stops=[];needed=answer.length-2;seconds=needed===1?20:needed===2?30:40
+seenPairs.add(pairKey(start,end))
+try{localStorage.setItem(historyKey,JSON.stringify([...seenPairs]))}catch{}
+route=[start,end];center(route)
+}
+function city(k){return '<div title="'+db[k][2]+'"><strong>'+k+'</strong><div class="city">'+db[k][0]+'</div><div class="country">'+db[k][1]+'</div></div>'}
+function render(content){
+$('score').textContent=String(total).padStart(4,'0')
+$('progress').innerHTML=games.map((_,i)=>'<i style="background:'+(i<round?'#67edda':i===round?'#ffda55':'')+'"></i>').join('')
+$('panel').innerHTML='<div class="pass">'+plane+' BOARDING PASS <span>SKY • '+String(round+1).padStart(3,'0')+'</span></div><div class="row meta">ROUND '+String(round+1).padStart(2,'0')+' / 10<div class="timer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="11" r="7"/><path d="M7 1h6M10 6v5l3 2"/></svg><span id="time">'+seconds+'s</span></div></div><div id="bar"><div id="fill"></div></div><div class="route">'+city(start)+'<div class="bridge"><em style="display:contents">'+plane+'</em></div>'+city(end)+'</div><div class="clue">Minimum · '+needed+' connection'+(needed===1?'':'s')+'</div><section>'+content+'</section><div class="barcode"></div>'
+cut()
+}
+function cut(){let el=$('panel').querySelector('section');if(el)$('panel').style.setProperty('--cut',el.offsetTop+'px')}
+new ResizeObserver(cut).observe($('panel'))
+function action(label,fn){return '<button class="action" onclick="'+fn+'()">'+label+' <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 7h8L6 3h4l5 5-5 5H6l4-4H2Z"/></svg></button>'}
+function intro(){mode='intro';setup();render('<h2>Fly the shortest route</h2><p>Find the shortest route for 100 points. Longer routes earn partial credit. Enter stops in order by city, airport or code.</p>'+action('Start game','begin'))}
+function begin(){
+mode='play';tone(550);render('<div id="chips"></div><div class="search"><input id="query" placeholder="City, airport or code" autocomplete="off" aria-label="Connecting airport"><div id="list"></div></div><div id="msg"></div>'+action('Lock in','lock'))
+deadline=Date.now()+seconds*1000;let input=$('query');input.oninput=search;input.onkeydown=e=>{
+if(e.key==='Enter'){e.preventDefault();if(input.value.trim())pick(matches[selected]);else lock()}
+if(e.key==='Escape'){input.value='';search()}
+if(e.key.startsWith('Arrow')&&matches.length){e.preventDefault();selected=(selected+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;listResults()}}
+matches=[];update();if(innerWidth>800)input.focus()
+}
+let matches=[],selected=0
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
+const airports=Object.keys(db).filter(k=>db[k][5].length).sort((a,b)=>db[b][5].length-db[a][5].length).map(k=>[k,...[k,db[k][0],db[k][2]].map(norm)])
+function search(){
+let q=norm($('query').value);selected=0;$('msg').textContent=''
+matches=q?airports.filter(([k])=>!route.includes(k)).map(([k,c,n,a])=>[k,c===q?0:n===q||a===q?1:n.startsWith(q)?2:c.startsWith(q)?3:a.startsWith(q)?4:n.includes(q)||a.includes(q)?5:6]).filter(r=>r[1]<6).sort((a,b)=>a[1]-b[1]).slice(0,4).map(r=>r[0]):[]
+listResults();if(q&&!matches.length)$('msg').textContent='No matching unused airport.'
+}
+function listResults(){$('list').innerHTML=matches.map((k,i)=>'<button class="'+(i===selected?'on':'')+'" onclick="pick(\''+k+'\')"><em>'+k+'</em> · '+db[k][0]+' — '+db[k][2]+'</button>').join('')}
+function pick(k){if(!k||mode!=='play')return;if(stops.length>=needed)return
+stops.push(k);$('query').value='';update();center([k]);tone(740);if(stops.length<needed)$('query').focus();else document.querySelector('section .action').focus()}
+function removeStop(i){stops.splice(i,1);update();center(route);$('query').focus()}
+function update(){
+ route=[start,...stops,end]
+ $('chips').innerHTML=Array.from({length:needed},(_,i)=>stops[i]?'<button class="chip" onclick="removeStop('+i+')">'+stops[i]+' ×</button>':'<div class="slot">Stop '+(i+1)+'</div>').join('')
+ $('query').hidden=stops.length===needed
+ search()
+}
+let points,expired,validFlights,extra
+function lock(){
+if(mode!=='play')return
+if($('query').value.trim()&&Date.now()<deadline){if(!matches.length||stops.length===needed){$('msg').textContent='Select a match or clear the search.';return}pick(matches[selected])}
+expired=Date.now()>=deadline
+if(!expired&&stops.length!==needed){$('msg').textContent='Fill every connection before locking in.';return}
+validFlights=route.slice(1).filter((k,i)=>db[route[i]][5].includes(k)).length
+extra=0
+if(expired)points=0
+else if(validFlights!==needed+1)points=Math.round(100*validFlights/(needed+1))
+else{
+ const best=rawKm(answer),flown=rawKm(route)
+ extra=Math.max(0,flown-best)
+ points=extra<1e-7?100:Math.min(99,Math.round(100*best/flown))
+ if(points===100)answer=route
+}
+mode='spin';flightStart=performance.now();spin=lon;tone(400);setTimeout(()=>tone(650),160)
+document.querySelector('section').innerHTML='<h2>Checking route…</h2><p>'+route.join(' → ')+'</p>'
+}
+setInterval(()=>{if(mode!=='play')return;let left=Math.max(0,deadline-Date.now());$('time').textContent=Math.ceil(left/1000)+'s';$('fill').style.width=left/(10*seconds)+'%';if(left<5000)$('fill').style.background='#ff826b';if(!left)lock()},50)
+function results(){
+ mode='result';total+=points;let guessed=route;route=answer;center(route);tone(points===100?880:180,.4)
+ let title=expired?'Time’s up':points===100?'Correct!':points>0?'Almost!':'Incorrect',km=distance(answer)
+ logbook.push({start,end,title,points,km})
+ let verdict='<div role="status" class="verdict '+(points===100?'win':points>0?'almost':'miss')+'"><b>'+title+'</b><b>+'+points+' pts</b></div>'
+ let feedback=expired?'No points this round.':points===100?'':guessed.slice(1).map((k,i)=>db[guessed[i]][5].includes(k)?'':guessed[i]+' → '+k).filter(Boolean).join(', ')+' not in the game network'
+ if(!expired&&validFlights===needed+1&&points<100){
+   const delta=extra<1?'less than 1 km':kmText(distance(guessed)-km)
+   feedback='All flights valid! Your route was '+kmText(distance(guessed))+'. Extra distance · '+delta+'.'
+ }else if(points>0&&points<100)feedback='You got '+validFlights+' of '+(needed+1)+' flights right. '+feedback+'.'
+ render(verdict+(feedback?'<div class="feedback">'+feedback+'</div>':'')+'<div class="row"><small>'+(points===100?'Your route':'Shortest route')+'</small><b>'+kmText(km)+'</b></div><div class="path">'+answer.map(k=>'<span title="'+db[k][0]+'">'+k+'</span>').join(' → ')+'</div><div class="fine">'+answer.map(k=>db[k][0]).join(' → ')+'</div>'+action(round===9?'Flight log':'Next round','nextRound'))
+ document.querySelector('.timer').textContent=total+' / 1,000 pts';$('fill').style.width=total/10+'%'
+}
+function nextRound(){
+ if(round<9){round++;setup();begin();return}
+ mode='done'
+ $('panel').innerHTML='<div class="pass">'+plane+' FLIGHT LOG <span>10 / 10</span></div><div class="ledger"><div class="row"><h2>'+total+' / 1,000 pts</h2><h2>'+kmText(logbook.reduce((sum,r)=>sum+r.km,0))+'</h2></div><small>All ten routes · '+logbook.filter(r=>r.points===100).length+' correct</small><table><thead><tr><th>Route</th><th>Result</th><th>Pts</th><th>Distance</th></tr></thead><tbody>'+logbook.map(r=>'<tr><td>'+r.start+' → '+r.end+'</td><td class="'+(r.points===100?'good':r.points>0?'closeCall':'bad')+'">'+r.title+'</td><td>'+r.points+'</td><td>'+kmText(r.km)+'</td></tr>').join('')+'</tbody></table><button class="shareScore" onclick="shareGame(true)">Share score</button>'+action('Play again','restart')+'</div>'
+ $('progress').querySelectorAll('i').forEach(e=>e.style.background='#67edda')
+}
+const gameURL='https://sky-connect-quiz.thiessen-o-c.chatgpt.site/'
+function shareText(score){
+ if(!score)return 'Can you find the missing airport connections in SKY Connect?'
+ return 'SKY Connect ✈ '+total+'/1,000 points · '+logbook.filter(r=>r.points===100).length+'/10 correct · '+kmText(logbook.reduce((sum,r)=>sum+r.km,0))+'\n'+logbook.map(r=>r.points===100?'🟩':r.points?'🟨':'⬜').join('')+'\nCan you beat my score?'
+}
+let toastTimer
+async function shareGame(score=false){
+ let text=shareText(score),payload=text+'\n'+gameURL
+ if(navigator.share){
+  try{await navigator.share({title:'SKY Connect',text,url:gameURL});return}catch(e){if(e.name==='AbortError')return}
+ }
+ try{
+  await navigator.clipboard.writeText(score?payload:gameURL)
+  $('toast').textContent=score?'Score and link copied!':'Game link copied!'
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2600)
+ }catch{
+  $('copyText').value=score?payload:gameURL;$('copyBox').showModal();$('copyText').select()
+ }
+}
+
+function restart(){played++;round=0;total=0;intro()}
+intro()
+</script><!-- @LICENSE@ --></html>
